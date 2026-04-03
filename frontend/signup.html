@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Virtual Interior Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="auth-subtext">Sign up to start designing your space</p>
+
+            <form id="signupForm">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <div class="password-wrapper" style="position: relative;">
+                    <input type="password" id="password" placeholder="Create password" required style="width: 100%;">
+                    <i class="fas fa-eye-slash toggle-password" id="togglePassword" style="position: absolute; right: 10px; top: 35%; cursor: pointer; color: #777;"></i>
+                </div>
+
+                <label>Confirm Password</label>
+                <div class="password-wrapper" style="position: relative;">
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required style="width: 100%;">
+                    <i class="fas fa-eye-slash toggle-password" id="toggleConfirmPassword" style="position: absolute; right: 10px; top: 35%; cursor: pointer; color: #777;"></i>
+                </div>
+
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+
+            <p class="auth-text">
+                Already have an account? <a href="login.html">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Eye Icon Toggle Logic
+        function setupPasswordToggle(toggleId, inputId) {
+            const toggle = document.querySelector(toggleId);
+            const input = document.querySelector(inputId);
+            toggle.addEventListener('click', function () {
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        }
+
+        setupPasswordToggle('#togglePassword', '#password');
+        setupPasswordToggle('#toggleConfirmPassword', '#confirmPassword');
+
+        // 2. Signup Logic with Auto-Login and Redirect
+        const signupForm = document.getElementById('signupForm');
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+
+                if (response.status === 201) {
+                    // Success alert
+                    alert("Registration Successfully Done!");
+                    
+                    // --- AUTO-LOGIN LOGIC ---
+                    // User ka login status aur naam save karna
+                    localStorage.setItem('isLoggedIn', 'true');
+                    
+                    // Full name use karna, agar nahi hai toh email ka pehla part
+                    const displayName = fullName || email.split('@')[0];
+                    localStorage.setItem('username', displayName);
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userPlan', 'Free');
+                    localStorage.setItem('usageCount', '0');
+                    
+                    // Seedha Home page par bhej dena
+                    window.location.href = 'index.html';
+                } else {
+                    alert(result.message || "Signup failed!");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Backend server error! Make sure app.py is running.");
+            }
+        });
+    </script>
+</body>
+</html>

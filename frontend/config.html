@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Configure Your Design | Virtual Interior Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="config-page">
+
+<header class="navbar">
+    <div class="logo">Virtual Interior Designer</div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="config-container">
+    <div class="config-card">
+        <h2>Upload Your Room</h2>
+        
+        <form id="designForm">
+            <div class="upload-section">
+                <label>Room Image</label>
+                <div class="upload-controls">
+                    <div class="preview-box" id="imagePreview">
+                        <i class="fas fa-camera"></i>
+                        <p>No image selected</p>
+                    </div>
+                    <div class="file-input-group">
+                        <input type="file" id="roomUpload" accept="image/*" hidden>
+                        <button type="button" class="btn secondary" onclick="document.getElementById('roomUpload').click()">
+                            Choose File
+                        </button>
+                        <span id="fileName">No file chosen</span>
+                        <button type="button" class="remove-btn" id="removeImg">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+    <!-- Room Type -->
+    <div class="input-group">
+        <label for="roomType">Room Type</label>
+        <select id="roomType">
+            <option>Living Room</option>
+            <option>Bedroom</option>
+            <option>Kitchen</option>
+            <option>Office</option>
+            <option>Bathroom</option>
+        </select>
+    </div>
+
+    <!-- Budget -->
+    <div class="input-group">
+        <label for="budget">Budget</label>
+        <select id="budget">
+            <option>Economy</option>
+            <option selected>Medium</option>
+            <option>Luxury</option>
+        </select>
+    </div>
+
+    <!-- Selected Style -->
+    <div class="input-group">
+        <label>Design Style</label>
+        <input type="text" id="designStyle" readonly>
+    </div>
+
+    <!-- Color Preference -->
+    <div class="input-group">
+        <label for="colors">Color Theme</label>
+        <input type="text" id="colors" placeholder="White, Beige, Pastel Blue">
+    </div>
+
+    <!-- Furniture Style -->
+    <div class="input-group">
+        <label for="furniture">Furniture Style</label>
+        <select id="furniture">
+            <option>Minimal</option>
+            <option>Cozy</option>
+            <option>Luxury</option>
+            <option>Space Saving</option>
+        </select>
+    </div>
+
+    <!-- Lighting -->
+    <div class="input-group">
+        <label for="lighting">Lighting Preference</label>
+        <select id="lighting">
+            <option>Bright & Airy</option>
+            <option>Warm & Cozy</option>
+            <option>Natural Light</option>
+            <option>Ambient Lighting</option>
+        </select>
+    </div>
+
+    <!-- Mood -->
+    <div class="input-group">
+        <label for="mood">Room Mood</label>
+        <select id="mood">
+            <option>Calm & Peaceful</option>
+            <option>Elegant & Premium</option>
+            <option>Modern & Energetic</option>
+            <option>Natural & Fresh</option>
+        </select>
+    </div>
+
+</div>
+<div class="smart-options">
+    <label><input type="checkbox" id="eco"> Eco-Friendly Materials</label>
+    <label><input type="checkbox" id="kids"> Kid Friendly</label>
+    <label><input type="checkbox" id="workspace"> Work From Home Setup</label>
+    <label><input type="checkbox" id="pets"> Pet Friendly</label>
+</div>
+
+
+            <button type="submit" class="btn primary generate-btn">Generate Design Ideas</button>
+        </form>
+    </div>
+</section>
+
+<footer style="margin-top: 50px; text-align: center; padding: 20px; color: #777;">
+    <p>&copy; 2026 Virtual Interior Designer Project</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Get the style from index.html via localStorage
+        const selectedStyle = localStorage.getItem('selectedStyle') || 'Modern';
+        document.getElementById('designStyle').value = selectedStyle;
+
+        // 2. Image Preview Logic
+        const fileInput = document.getElementById('roomUpload');
+        const previewBox = document.getElementById('imagePreview');
+        const fileNameSpan = document.getElementById('fileName');
+        const removeBtn = document.getElementById('removeImg');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                fileNameSpan.textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewBox.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover;">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 3. Remove Image Logic
+        removeBtn.addEventListener('click', () => {
+            fileInput.value = "";
+            fileNameSpan.textContent = "No file chosen";
+            previewBox.innerHTML = `<i class="fas fa-camera"></i><p>No image selected</p>`;
+        });
+
+        // 4. Form Submission (For now, just a placeholder)
+        document.getElementById('designForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Generating " + selectedStyle + " design for your " + document.getElementById('roomType').value + "...");
+            // Next step: Connect to backend!
+        });
+    });
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Configure Your Design | Virtual Interior Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="config-page">
+
+<header class="navbar">
+    <div class="logo">Virtual Interior Designer</div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="config-container">
+    <div class="config-card">
+        <h2>Upload Your Room</h2>
+        
+        <form id="designForm">
+            <div class="upload-section">
+                <label>Room Image</label>
+                <div class="upload-controls">
+                    <div class="preview-box" id="imagePreview">
+                        <i class="fas fa-camera"></i>
+                        <p>No image selected</p>
+                    </div>
+                    <div class="file-input-group">
+                        <input type="file" id="roomUpload" accept="image/*" hidden>
+                        <button type="button" class="btn secondary" onclick="document.getElementById('roomUpload').click()">
+                            Choose File
+                        </button>
+                        <span id="fileName">No file chosen</span>
+                        <button type="button" class="remove-btn" id="removeImg">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="roomType">Room Type</label>
+                    <select id="roomType">
+                        <option value="living">Living Room (Hall)</option>
+                        <option value="bedroom">Bedroom</option>
+                        <option value="kitchen">Kitchen</option>
+                        <option value="office">Office</option>
+                        <option value="bathroom">Bathroom</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="budget">Budget Tier</label>
+                    <select id="budget">
+                        <option value="economy">Economy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="designStyle">Selected Style</label>
+                    <input type="text" id="designStyle" readonly style="background-color: #f0f0f0; cursor: not-allowed;">
+                </div>
+
+                <div class="input-group">
+                    <label for="colors">Color Preference</label>
+                    <input type="text" id="colors" placeholder="Eg: White, Beige, Pastel Blue">
+                </div>
+            </div>
+
+            <button type="submit" class="btn primary generate-btn">Generate Design Ideas</button>
+        </form>
+    </div>
+</section>
+
+<footer style="margin-top: 50px; text-align: center; padding: 20px; color: #777;">
+    <p>&copy; 2026 Virtual Interior Designer Project</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Get the style from index.html via localStorage
+        const selectedStyle = localStorage.getItem('selectedStyle') || 'Modern';
+        document.getElementById('designStyle').value = selectedStyle;
+
+        // 2. Image Preview Logic
+        const fileInput = document.getElementById('roomUpload');
+        const previewBox = document.getElementById('imagePreview');
+        const fileNameSpan = document.getElementById('fileName');
+        const removeBtn = document.getElementById('removeImg');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                fileNameSpan.textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewBox.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover;">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 3. Remove Image Logic
+        removeBtn.addEventListener('click', () => {
+            fileInput.value = "";
+            fileNameSpan.textContent = "No file chosen";
+            previewBox.innerHTML = `<i class="fas fa-camera"></i><p>No image selected</p>`;
+        });
+
+        // 4. Form Submission (For now, just a placeholder)
+        // 4. Form Submission
+document.getElementById('designForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const fileInput = document.getElementById('roomUpload').files[0];
+
+    if(!fileInput){
+        alert("Please upload room image");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const designData = {
+            image: e.target.result,
+            room: document.getElementById('roomType').value,
+            style: selectedStyle,
+            budget: document.getElementById('budget').value,
+            colors: document.getElementById('colors').value,
+            furniture: document.getElementById('furniture').value,
+            lighting: document.getElementById('lighting').value,
+            mood: document.getElementById('mood').value,
+            eco: document.getElementById('eco').checked,
+            kids: document.getElementById('kids').checked,
+            workspace: document.getElementById('workspace').checked,
+            pets: document.getElementById('pets').checked
+        };
+
+        localStorage.setItem("designData", JSON.stringify(designData));
+
+        window.location.href = "result.html";
+    };
+
+    reader.readAsDataURL(fileInput);
+});
+
+    });
+</script>
+
+</body>
+</html>

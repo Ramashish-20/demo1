@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Interior Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Dropdown Styling */
+        #info-box {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 12px;
+            width: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 1000;
+            text-align: left;
+        }
+        .user-nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            background: #f1f3ee;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            Virtual Interior Designer
+        </div>
+
+        <nav>
+            <ul class="nav-links" style="display: flex; align-items: center; gap: 20px; list-style: none;">
+                <li><a href="index.html">Home</a></li>
+                <li>
+                    <a href="pricing.html" style="color: #6b7750; font-weight: bold; position: relative;">
+                        Pricing 
+                        <span style="font-size: 10px; background: #fbc02d; color: #000; padding: 2px 5px; border-radius: 10px; position: absolute; top: -12px; right: -15px;">New</span>
+                    </a>
+                </li>
+
+                <li id="auth-links">
+                    <a href="login.html">Login</a>
+                    <a href="signup.html" style="margin-left: 15px;">Sign Up</a>
+                </li>
+
+                <li id="user-profile" style="display: none;" class="user-nav-item" onclick="toggleInfo()">
+                    <i class="fas fa-user-circle" style="font-size: 1.2em; color: #6b7750;"></i>
+                    <span id="nav-username" style="font-weight: bold; color: #333;">User</span>
+                    
+                    <div id="info-box">
+                        <p style="margin: 0; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Account</p>
+                        <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 5px;" id="info-name"></p>
+                        <p style="font-size: 14px; margin-bottom: 3px;">Plan: <span id="info-plan" style="color: #6b7750; font-weight: bold;">Free</span></p>
+                        <p style="font-size: 14px;">Used: <span id="info-usage">0</span>/3 chances</p>
+                        <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                        <button onclick="logout()" style="color: #d9534f; border: none; background: none; cursor: pointer; font-weight: bold; width: 100%; text-align: left; padding: 0;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Design Your Space.<br>Powered by AI.</h1>
+            <p>
+                Upload your room photo and get personalized interior design
+                suggestions based on your style, budget, and preferences.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn primary" onclick="window.location.href='preferences.html'">Get Started</button>
+                <button class="btn secondary" onclick="window.location.href='how-it-works.html'">How It Works</button>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="image-box">
+                <span class="tag">Before</span>
+                <img src="images/before.jpg" alt="Before Room">
+            </div>
+            <div class="image-box">
+                <span class="tag">After</span>
+                <img src="images/after.jpg" alt="After Room">
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Our Features</h2>
+        <p class="features-subtitle">Smart AI tools to design your dream space effortlessly.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI-Powered Recommendations</h3>
+                <p>Get intelligent interior design suggestions using AI.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-image"></i>
+                <h3>Image-Based Analysis</h3>
+                <p>AI analyzes your room image to understand space & layout.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-palette"></i>
+                <h3>Personalized Designs</h3>
+                <p>Designs tailored to your taste, color choices, and style.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-wallet"></i>
+                <h3>Budget Friendly</h3>
+                <p>Get designs within your selected budget.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="design-styles">
+        <h2>Explore Design Styles</h2>
+        <style>
+            /* 4x4 grid for design style cards */
+            .style-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 28px;
+                align-items: start;
+            }
+            .style-card {
+                background: #fff;
+                border-radius: 8px;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+                padding: 12px;
+                text-align: center;
+                cursor: pointer;
+                border: 2px solid transparent;
+                transition: transform .15s ease, border-color .15s ease;
+            }
+            .style-card:hover { transform: translateY(-6px); border-color: #6b7750; }
+            .style-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
+            .style-card h3 { margin: 12px 0 0 0; color: #333; }
+
+            /* Responsive fallback: 2 columns on smaller screens */
+            @media (max-width: 900px) {
+                .style-grid { grid-template-columns: repeat(2, 1fr); }
+                .style-card img { height: 150px; }
+            }
+            @media (max-width: 480px) {
+                .style-grid { grid-template-columns: 1fr; }
+                .style-card img { height: 200px; }
+            }
+        </style>
+
+        <div class="style-grid" id="style-grid">
+            <div class="style-card"><img src="images/modern.jpg" alt="Modern"><h3>Modern</h3></div>
+            <div class="style-card"><img src="images/minimal.jpg" alt="Minimal"><h3>Minimal</h3></div>
+            <div class="style-card"><img src="images/traditional.jpg" alt="Traditional"><h3>Traditional</h3></div>
+            <div class="style-card"><img src="images/industrial.jpg" alt="Industrial"><h3>Industrial</h3></div>
+            <div class="style-card"><img src="images/scandinavian.jpg" alt="Scandinavian"><h3>Scandinavian</h3></div>
+            <div class="style-card"><img src="images/bohemian.jpg" alt="Bohemian"><h3>Bohemian</h3></div>
+            <div class="style-card"><img src="images/luxury.jpg" alt="Luxury"><h3>Luxury</h3></div>
+            <div class="style-card"><img src="images/contemporary.jpg" alt="Contemporary"><h3>Contemporary</h3></div>
+            <!-- placeholders so grid shows as 4x4 (16 slots). Replace or remove as you add designs -->
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+            <div class="style-card" style="visibility: hidden;"></div>
+        </div>
+    </section>
+
+    <script>
+        // Page load hote hi check karega user data
+        window.onload = function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+            const plan = localStorage.getItem('userPlan') || 'Free';
+            const usage = localStorage.getItem('usageCount') || '0';
+
+            if (isLoggedIn === 'true' && username) {
+                // Login buttons hide karo
+                document.getElementById('auth-links').style.display = 'none';
+                // Profile dropdown dikhao
+                const userProfile = document.getElementById('user-profile');
+                userProfile.style.display = 'flex';
+                
+                // Details fill karo
+                document.getElementById('nav-username').innerText = username;
+                document.getElementById('info-name').innerText = username;
+                document.getElementById('info-plan').innerText = plan;
+                document.getElementById('info-usage').innerText = usage;
+            }
+        };
+
+        // Click karne par dropdown khulega
+        function toggleInfo() {
+            const box = document.getElementById('info-box');
+            if (box.style.display === 'block') {
+                box.style.display = 'none';
+            } else {
+                box.style.display = 'block';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.clear();
+            alert("Logged out successfully!");
+            window.location.href = 'index.html';
+        }
+
+        // Dropdown ke bahar click karne par band ho jaye
+        window.onclick = function(event) {
+            if (!event.target.closest('#user-profile')) {
+                document.getElementById('info-box').style.display = 'none';
+            }
+        }
+
+        // Clicking any design style should open the design/preferences page
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.style-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const titleEl = card.querySelector('h3');
+                    const styleName = titleEl ? titleEl.innerText.trim() : card.innerText.trim();
+                    localStorage.setItem('selectedStyle', styleName);
+                    window.location.href = 'preferences.html';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

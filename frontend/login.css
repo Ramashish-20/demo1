@@ -1,0 +1,99 @@
+/* Restored login.css — styles for the login page (auth layout) */
+/* Scoped to the same classes used in your HTML: .auth-body, .auth-container, .auth-card, .auth-btn, etc. */
+
+/* Page background / body */
+.auth-body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  height: 100vh;
+  background: url("images/after.jpg") no-repeat center center/cover;
+}
+
+/* Centering container */
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(3px);
+}
+
+/* Card */
+.auth-card {
+  background: rgba(255,255,255,0.95);
+  width: 380px;
+  padding: 34px;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-weight: 600;
+}
+
+.auth-card label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #6b7750;
+  box-shadow: 0 0 0 3px rgba(107,119,80,0.06);
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #6b7750;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.auth-btn:hover {
+  background: #5a6443;
+}
+
+.auth-text {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.auth-text a {
+  color: #6b7750;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-subtext {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Utility */
+.hidden { display: none; }
+
+/* Responsive */
+@media (max-width: 420px) {
+  .auth-card { width: calc(100% - 36px); padding: 24px; }
+  .auth-card h2 { font-size: 20px; }
+}

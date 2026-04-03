@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences | Virtual Interior Designer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .preferences-page { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 0; }
+        .user-nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .upload-container { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        .image-upload-box { border: 2px dashed #ccc; padding: 20px; border-radius: 10px; margin-bottom: 20px; background: #fafafa; }
+        #preview { width: 100%; max-height: 400px; border-radius: 10px; object-fit: cover; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        .full-width { grid-column: span 2; }
+        .style-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+        .style-card { padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; text-align: center; transition: 0.3s; position: relative; }
+        .style-card.active { border: 2px solid #6b7750; background: #f1f3ee; color: #6b7750; font-weight: bold; }
+        .generate-btn { width: 100%; padding: 15px; background: #6b7750; color: white; border: none; border-radius: 8px; margin-top: 30px; cursor: pointer; font-size: 1.1em; font-weight: bold; }
+        .generate-btn:disabled { background: #ccc; cursor: not-allowed; }
+        
+        /* AI Result Styling */
+        #ai-result { margin-top: 25px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 10px; display: none; }
+        #designed-image { width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 15px; }
+        .loader { display: none; margin: 20px auto; border: 5px solid #f3f3f3; border-top: 5px solid #6b7750; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="preferences-page">
+
+<div class="user-nav">
+    <div class="logo" style="font-weight: bold; font-size: 1.2em; color: #6b7750;">Interior AI</div>
+    <div>Welcome, <span id="user-name-display">Guest</span> | <a href="#" onclick="logout()">Logout</a></div>
+</div>
+
+<div class="upload-container">
+    <h2>Design Your Space</h2>
+    <div class="image-upload-box">
+        <img src="images/livingroom.jpg" id="preview" alt="Room Preview">
+        <input type="file" id="fileInput" style="display:none;" accept="image/*" onchange="previewImage(this)">
+        <button onclick="document.getElementById('fileInput').click()" style="margin-top:10px; padding:8px 15px; cursor:pointer;">Upload Room Photo</button>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label>Room Type</label>
+            <select id="roomType" class="full-width" style="padding:10px; width:100%;">
+                <option>Living Room</option>
+                <option>Bedroom</option>
+                <option>Kitchen</option>
+                <option>Office</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Budget</label>
+            <select id="budget" style="padding:10px; width:100%;">
+                <option>Economy</option>
+                <option>Luxury</option>
+            </select>
+        </div>
+        <div class="form-group full-width">
+            <label>Select Style</label>
+            <div class="style-options">
+                <div class="style-card" onclick="selectStyle(this)">Modern</div>
+                <div class="style-card" onclick="selectStyle(this)">Minimal</div>
+                <div class="style-card" onclick="selectStyle(this)">Industrial</div>
+                <div class="style-card" onclick="selectStyle(this)">Scandinavian</div>
+            </div>
+            <input type="hidden" id="selectedStyle">
+        </div>
+    </div>
+
+    <button class="generate-btn" id="genBtn" onclick="generateDesign()">Generate My Design</button>
+
+    <div class="loader" id="spinner"></div>
+
+    <div id="ai-result">
+        <h3 style="color:#6b7750;">✨ Your AI Generated Design</h3>
+        <img id="designed-image" src="" alt="Result">
+        <p id="suggestion-text" style="margin-top:15px; color:#555;"></p>
+        <button onclick="window.print()" style="margin-top:10px; padding:5px 10px; cursor:pointer;">Download Design</button>
+    </div>
+</div>
+
+<script src="preferences.js"></script>
+</body>
+</html>

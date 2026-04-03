@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Admin - Users</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding: 24px; font-family: Arial, sans-serif; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .login-form {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 24px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label { display: block; margin-bottom: 6px; font-weight: bold; }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #6b7750;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #556040; }
+        .error { color: #d9534f; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+        th, td { padding: 10px 12px; border: 1px solid #eaeaea; text-align: left; }
+        th { background: #f7f7f7; }
+        .small { font-size: 13px; color: #666; }
+        .badge { background:#6b7750; color:#fff; padding:4px 8px; border-radius:6px; font-size:12px }
+        .logout-btn {
+            padding: 8px 16px;
+            background: #d9534f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .logout-btn:hover { background: #c9302c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Form (initially shown) -->
+        <div id="login-container" class="login-form">
+            <h2>Admin Login</h2>
+            <div id="error-msg" class="error" style="display:none;"></div>
+            <div class="form-group">
+                <label for="admin-email">Email</label>
+                <input type="email" id="admin-email" placeholder="admin@virtualdecoder.com" required>
+            </div>
+            <div class="form-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" placeholder="Enter password" required>
+            </div>
+            <button onclick="adminLogin()">Login</button>
+        </div>
+
+        <!-- Dashboard (shown after login) -->
+        <div id="dashboard" style="display:none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <a href="index.html" style="margin-right:20px; text-decoration:none; color:#6b7750; font-weight:bold;">&#x2190; Home</a>
+                    <h1 style="display:inline;">Admin Dashboard</h1>
+                </div>
+                <button class="logout-btn" onclick="adminLogout()">Logout</button>
+            </div>
+            <p class="small">View registered users, their package, usage and created designs.</p>
+
+            <div id="loading">Loading users...</div>
+            <table id="users-table" style="display:none">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>Package</th>
+                        <th>Usage</th>
+                        <th>Designs</th>
+                    </tr>
+                </thead>
+                <tbody id="users-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Check if admin is already logged in
+        window.onload = function() {
+            const adminToken = localStorage.getItem('adminToken');
+            if (adminToken) {
+                showDashboard();
+                fetchUsers();
+            }
+        };
+
+        async function adminLogin() {
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+
+            if (!email || !password) {
+                errorMsg.innerText = 'Please enter email and password';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:5000/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    localStorage.setItem('adminToken', data.token);
+                    errorMsg.style.display = 'none';
+                    showDashboard();
+                    fetchUsers();
+                } else {
+                    errorMsg.innerText = data.message || 'Login failed';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (e) {
+                errorMsg.innerText = 'Error: ' + e.message;
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function adminLogout() {
+            localStorage.removeItem('adminToken');
+            document.getElementById('login-container').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('admin-email').value = '';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function showDashboard() {
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+
+        async function fetchUsers() {
+            try {
+                const token = localStorage.getItem('adminToken');
+                const res = await fetch('http://localhost:5000/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) {
+                    if (res.status === 401) {
+                        adminLogout();
+                        return;
+                    }
+                    throw new Error('Fetch failed');
+                }
+                const data = await res.json();
+                document.getElementById('loading').style.display = 'none';
+                const table = document.getElementById('users-table');
+                const tbody = document.getElementById('users-body');
+                table.style.display = '';
+
+                data.forEach(u => {
+                    const tr = document.createElement('tr');
+                    const designs = (u.designs || []).map(d => {
+                    let html = `<div><strong>${d.style}</strong> (${d.budget})`;
+                    if (d.filename) {
+                        html += `<br><img src="../backend/uploads/${d.filename}" style="width:100px; margin-top:4px; border:1px solid #ccc;" />`;
+                    }
+                    html += `</div>`;
+                    return html;
+                }).join('');
+                    tr.innerHTML = `
+                        <td>${u.email}</td>
+                        <td>${u.name || ''}</td>
+                        <td><span class="badge">${u.plan || 'Free'}</span></td>
+                        <td>${u.usage_count || 0}</td>
+                        <td>${designs || '<span class="small">No designs</span>'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                document.getElementById('loading').innerText = 'Error loading users: ' + e.message;
+            }
+        }
+    </script>
+</body>
+</html>
