@@ -23,13 +23,6 @@
         }
         .user-nav-item {
             position: relative;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            padding: 5px 10px;
-            background: #f1f3ee;
-            border-radius: 20px;
         }
     </style>
 </head>
@@ -41,21 +34,21 @@
         </div>
 
         <nav>
-            <ul class="nav-links" style="display: flex; align-items: center; gap: 20px; list-style: none;">
-                <li><a href="index.html">Home</a></li>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-pill nav-pill--muted">Home</a></li>
                 <li>
-                    <a href="pricing.html" style="color: #6b7750; font-weight: bold; position: relative;">
-                        Pricing 
-                        <span style="font-size: 10px; background: #fbc02d; color: #000; padding: 2px 5px; border-radius: 10px; position: absolute; top: -12px; right: -15px;">New</span>
+                    <a href="pricing.html" class="nav-pill nav-pill--pricing">
+                        Pricing
+                        <span class="nav-badge">New</span>
                     </a>
                 </li>
 
                 <li id="auth-links">
-                    <a href="login.html">Login</a>
-                    <a href="signup.html" style="margin-left: 15px;">Sign Up</a>
+                    <a href="login.html" class="nav-pill nav-pill--primary">Sign in</a>
+                    <a href="signup.html" class="nav-pill nav-pill--outline">Sign up</a>
                 </li>
 
-                <li id="user-profile" style="display: none;" class="user-nav-item" onclick="toggleInfo()">
+                <li id="user-profile" style="display: none;" class="user-nav-item nav-pill nav-pill--user" onclick="toggleInfo()">
                     <i class="fas fa-user-circle" style="font-size: 1.2em; color: #6b7750;"></i>
                     <span id="nav-username" style="font-weight: bold; color: #333;">User</span>
                     

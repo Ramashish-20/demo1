@@ -10,9 +10,12 @@
 </head>
 <body class="bg-slate-50 font-sans text-gray-900">
 
-    <nav class="p-6">
-        <a href="index.html" class="text-blue-600 font-semibold flex items-center gap-2">
-            <i class="fa-solid fa-arrow-left"></i> Back to Home
+    <nav class="p-6 flex flex-wrap items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white bg-slate-800 shadow-md hover:bg-slate-900 hover:shadow-lg transition">
+            <i class="fa-solid fa-arrow-left text-xs"></i> Home
+        </a>
+        <a href="login.html" class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-slate-700 bg-white border-2 border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition">
+            Sign in
         </a>
     </nav>
 
@@ -95,7 +98,7 @@
         </div>
     </div>
 
-    <script src="https://cdn.js.stripe.com/v3/"></script>
+    <script src="config.js"></script>
     <script>
         // Check login status on page load
         window.onload = function() {
@@ -117,7 +120,7 @@
 
             try {
                 // Step 1: Create Mock Payment Order from Backend
-                const orderResponse = await fetch('http://127.0.0.1:5000/api/create-order', {
+                const orderResponse = await fetch(window.API_BASE + '/api/create-order', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -147,7 +150,7 @@
                 }
 
                 // Step 3: Verify Payment on Backend
-                const verifyResponse = await fetch('http://127.0.0.1:5000/api/verify-payment', {
+                const verifyResponse = await fetch(window.API_BASE + '/api/verify-payment', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

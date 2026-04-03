@@ -101,7 +101,12 @@
         </div>
     </div>
 
+    <script src="config.js"></script>
     <script>
+        function escHtml(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        }
+
         // Check if admin is already logged in
         window.onload = function() {
             const adminToken = localStorage.getItem('adminToken');
@@ -123,7 +128,7 @@
             }
 
             try {
-                const res = await fetch('http://localhost:5000/api/admin/login', {
+                const res = await fetch(window.API_BASE + '/api/admin/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password })
@@ -161,7 +166,7 @@
         async function fetchUsers() {
             try {
                 const token = localStorage.getItem('adminToken');
-                const res = await fetch('http://localhost:5000/api/admin/users', {
+                const res = await fetch(window.API_BASE + '/api/admin/users', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (!res.ok) {
@@ -180,18 +185,19 @@
                 data.forEach(u => {
                     const tr = document.createElement('tr');
                     const designs = (u.designs || []).map(d => {
-                    let html = `<div><strong>${d.style}</strong> (${d.budget})`;
-                    if (d.filename) {
-                        html += `<br><img src="../backend/uploads/${d.filename}" style="width:100px; margin-top:4px; border:1px solid #ccc;" />`;
-                    }
-                    html += `</div>`;
-                    return html;
-                }).join('');
+                        let html = '<div><strong>' + escHtml(d.style) + '</strong> (' + escHtml(d.budget) + ')';
+                        const imgUrl = d.designed_image || (d.filename ? ('../backend/uploads/' + String(d.filename).replace(/["<>]/g, '')) : '');
+                        if (imgUrl) {
+                            html += '<br><img src="' + escHtml(imgUrl) + '" alt="" style="width:100px; margin-top:4px; border:1px solid #ccc;" referrerpolicy="no-referrer" />';
+                        }
+                        html += '</div>';
+                        return html;
+                    }).join('');
                     tr.innerHTML = `
-                        <td>${u.email}</td>
-                        <td>${u.name || ''}</td>
-                        <td><span class="badge">${u.plan || 'Free'}</span></td>
-                        <td>${u.usage_count || 0}</td>
+                        <td>${escHtml(u.email)}</td>
+                        <td>${escHtml(u.name || '')}</td>
+                        <td><span class="badge">${escHtml(u.plan || 'Free')}</span></td>
+                        <td>${escHtml(String(u.usage_count || 0))}</td>
                         <td>${designs || '<span class="small">No designs</span>'}</td>
                     `;
                     tbody.appendChild(tr);

@@ -38,7 +38,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="C:\Users\Admin\Dropbox\JYOTI\ai-virtual-interior-designer\venv"
+VIRTUAL_ENV="C:\Users\aniket.pradhan\Downloads\interiordesign\venv"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"

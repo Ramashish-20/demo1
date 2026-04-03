@@ -9,6 +9,11 @@
 
 <body class="auth-body">
 
+    <nav class="auth-topnav" aria-label="Main">
+        <a href="index.html" class="nav-pill nav-pill--muted">Home</a>
+        <a href="pricing.html" class="nav-pill nav-pill--pricing">Pricing<span class="nav-badge">New</span></a>
+    </nav>
+
     <div id="login-popup" class="success-popup hidden">
         <i class="fas fa-check-circle"></i> Login Successful! Welcome back.
     </div>
@@ -33,9 +38,13 @@
             <p class="auth-text">
                 Don’t have an account? <a href="signup.html">Sign Up</a>
             </p>
+            <p class="auth-text" style="margin-top:12px;">
+                <a href="admin.html">Admin portal</a> (staff only)
+            </p>
         </div>
     </div>
 
+    <script src="config.js"></script>
     <script>
         // 1. Eye Icon Toggle Logic
         const togglePassword = document.querySelector('#togglePassword');
@@ -48,7 +57,7 @@
             this.classList.toggle('fa-eye-slash');
         });
 
-        // 2. Login Logic with MySQL Backend Connection
+        // 2. Login Logic (Flask + MongoDB)
         const loginForm = document.getElementById('loginForm');
         const popup = document.getElementById('login-popup');
 
@@ -60,7 +69,7 @@
 
             try {
                 // Backend API call (MySQL se verify karne ke liye)
-                const response = await fetch('http://127.0.0.1:5000/api/login', {
+                const response = await fetch(window.API_BASE + '/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: email, password: password })
@@ -79,38 +88,15 @@
 
                     popup.classList.remove('hidden');
 
-                    // if admin, fetch admin token and redirect
-                    const ADMIN_EMAIL = 'admin@virtualdecoder.com';
-                    if (email.toLowerCase() === ADMIN_EMAIL) {
-                        try {
-                            const adminRes = await fetch('http://localhost:5000/api/admin/login', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ email, password })
-                            });
-                            const adminData = await adminRes.json();
-                            if (adminData.status === 'success') {
-                                localStorage.setItem('adminToken', adminData.token);
-                            }
-                        } catch (e) {
-                            console.warn('Admin login failed', e);
-                        }
-                        setTimeout(() => {
-                            window.location.href = 'admin.html';
-                        }, 2000);
-                    } else {
-                        setTimeout(() => {
-                            window.location.href = 'index.html';
-                        }, 2000);
-                    }
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
 
                 } else {
-                    // Error: User registered nahi hai ya password galat hai
-                    alert(result.message); // Alert: "Pehle register karo aapka yeh email registered nhi hai"
-                    
-                    // Agar registered nahi hai toh Signup page par bhej do
-                    if (result.message.includes("registered nhi hai")) {
-                        window.location.href = 'signup.html';
+                    const msg = result.error || result.message || 'Login failed';
+                    alert(msg);
+                    if (msg.toLowerCase().includes('registered') || msg.toLowerCase().includes('invalid')) {
+                        /* optional: could link to signup for unknown email */
                     }
                 }
             } catch (error) {

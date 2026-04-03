@@ -8,6 +8,11 @@
 </head>
 <body class="auth-body">
 
+    <nav class="auth-topnav" aria-label="Main">
+        <a href="index.html" class="nav-pill nav-pill--muted">Home</a>
+        <a href="pricing.html" class="nav-pill nav-pill--pricing">Pricing<span class="nav-badge">New</span></a>
+    </nav>
+
     <div class="auth-container">
         <div class="auth-card">
             <h2>Create Account</h2>
@@ -41,6 +46,7 @@
         </div>
     </div>
 
+    <script src="config.js"></script>
     <script>
         // 1. Eye Icon Toggle Logic
         function setupPasswordToggle(toggleId, inputId) {
@@ -73,7 +79,7 @@
             }
 
             try {
-                const response = await fetch('http://127.0.0.1:5000/api/signup', {
+                const response = await fetch(window.API_BASE + '/api/signup', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password })
@@ -99,7 +105,7 @@
                     // Seedha Home page par bhej dena
                     window.location.href = 'index.html';
                 } else {
-                    alert(result.message || "Signup failed!");
+                    alert(result.error || result.message || "Signup failed!");
                 }
             } catch (error) {
                 console.error("Error:", error);

@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Secrets and local data
+backend/.env
+.env
+backend/uploads/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
