@@ -7,16 +7,48 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
-<body class="auth-body">
+<body class>
 
-    <nav class="auth-topnav" aria-label="Main">
-        <a href="index.html" class="nav-pill nav-pill--muted">Home</a>
-        <a href="pricing.html" class="nav-pill nav-pill--pricing">Pricing<span class="nav-badge">New</span></a>
-    </nav>
 
-    <div id="login-popup" class="success-popup hidden">
-        <i class="fas fa-check-circle"></i> Login Successful! Welcome back.
-    </div>
+    <header class="navbar">
+        <div class="logo">
+            Virtual Interior Designer
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-pill nav-pill--muted">Home</a></li>
+                <li>
+                    <a href="pricing.html" class="nav-pill nav-pill--pricing">
+                        Pricing
+                        <span class="nav-badge">New</span>
+                    </a>
+                </li>
+
+                <li id="auth-links">
+                    <a href="login.html" class="nav-pill nav-pill--primary">Sign in</a>
+                    <a href="signup.html" class="nav-pill nav-pill--outline">Sign up</a>
+                </li>
+
+                <li id="user-profile" style="display: none;" class="user-nav-item nav-pill nav-pill--user" onclick="toggleInfo()">
+                    <i class="fas fa-user-circle" style="font-size: 1.2em; color: #6b7750;"></i>
+                    <span id="nav-username" style="font-weight: bold; color: #333;">User</span>
+                    
+                    <div id="info-box">
+                        <p style="margin: 0; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px;">My Account</p>
+                        <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                        <p style="font-weight: bold; font-size: 16px; margin-bottom: 5px;" id="info-name"></p>
+                        <p style="font-size: 14px; margin-bottom: 3px;">Plan: <span id="info-plan" style="color: #6b7750; font-weight: bold;">Free</span></p>
+                        <p style="font-size: 14px;">Used: <span id="info-usage">0</span>/3 chances</p>
+                        <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                        <button onclick="logout()" style="color: #d9534f; border: none; background: none; cursor: pointer; font-weight: bold; width: 100%; text-align: left; padding: 0;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
     <div class="auth-container">
         <div class="auth-card">
